@@ -2,3 +2,20 @@
 **/.env
 **/__pycache__/
 *.pyc
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Django
+db.sqlite3
+staticfiles/
+
+# IDE
+.vscode/
