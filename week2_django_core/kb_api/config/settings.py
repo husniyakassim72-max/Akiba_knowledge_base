@@ -48,8 +48,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'kb_api.urls'
-
+ROOT_URLCONF = 'config.urls'
 
 TEMPLATES = [
     {
@@ -67,7 +66,7 @@ TEMPLATES = [
 ]
 
 
-WSGI_APPLICATION = 'kb_api.wsgi.application'
+WSGI_APPLICATION = 'config.wsgi.application'
 
 
 # Database - PostgreSQL
