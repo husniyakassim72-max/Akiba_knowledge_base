@@ -16,7 +16,20 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from documents import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    path(
+        'documents/unoptimized/',
+        views.unoptimized_documents,
+        name='unoptimized_documents'
+    ),
+
+    path(
+        'documents/optimized/',
+        views.optimized_documents,
+        name='optimized_documents'
+    ),
 ]
