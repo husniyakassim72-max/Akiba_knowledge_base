@@ -32,10 +32,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-  
-    # My application
-    'documents',
+    'django.contrib.postgres',
     'debug_toolbar',
+    'documents',
 ]
 
 

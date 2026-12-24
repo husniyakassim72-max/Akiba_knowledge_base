@@ -1,4 +1,7 @@
 
+from django.contrib.postgres.indexes import GinIndex
+from django.contrib.postgres.search import SearchVector
+from django.contrib.postgres.fields import ArrayField
 from django.db import models
 from django.conf import settings
 
@@ -30,6 +33,16 @@ class Document(models.Model):
     slug = models.SlugField(unique=True)
     body = models.TextField()
 
+    # Optional Challenge 1: JSONField
+    metadata = models.JSONField(default=dict, blank=True)
+
+    # Optional Challenge 2: ArrayField
+    keywords = ArrayField(
+        models.CharField(max_length=50),
+        default=list,
+        blank=True
+    )
+
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -58,6 +71,28 @@ class Document(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+
+        # Optional Challenge 4: PostgreSQL GIN Index
+        indexes = [
+            GinIndex(
+                SearchVector("title", "body", config="english"),
+                name="document_search_gin",
+            ),
+        ]
+
+        # Optional Challenge 5: CheckConstraint
+               # Optional Challenges 5 and 6
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(views__gte=0),
+                name="document_views_non_negative",
+            ),
+
+            models.UniqueConstraint(
+                fields=["author", "title"],
+                name="unique_document_title_per_author",
+            ),
+        ]
 
     def __str__(self):
         return self.title

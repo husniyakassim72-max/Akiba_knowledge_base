@@ -22,4 +22,9 @@ urlpatterns = [
     ),
 
     path('__debug__/', include('debug_toolbar.urls')),
+    path(
+    'documents/search/',
+    views.search_documents,
+    name='search_documents'
+),
 ]
