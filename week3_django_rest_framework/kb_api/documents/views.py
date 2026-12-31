@@ -5,7 +5,9 @@ from django.test.utils import CaptureQueriesContext
 from django.contrib.postgres.search import SearchVector, SearchQuery
 
 from .models import Document
-
+from rest_framework import viewsets
+from .models import Document, Category, Tag
+from .serializers import DocumentSerializer, CategorySerializer, TagSerializer
 
 # 1. Unoptimized view
 def unoptimized_documents(request):
@@ -101,3 +103,34 @@ def search_documents(request):
         "total_results": len(data),
         "documents": data,
     })
+# 4. Category ViewSet
+class CategoryViewSet(viewsets.ModelViewSet):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+
+
+# 5. Tag ViewSet
+class TagViewSet(viewsets.ModelViewSet):
+    queryset = Tag.objects.all()
+    serializer_class = TagSerializer
+
+
+# 6. Document ViewSet
+class DocumentViewSet(viewsets.ModelViewSet):
+    queryset = Document.objects.all()
+    serializer_class = DocumentSerializer# 4. Category ViewSet
+class CategoryViewSet(viewsets.ModelViewSet):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+
+
+# 5. Tag ViewSet
+class TagViewSet(viewsets.ModelViewSet):
+    queryset = Tag.objects.all()
+    serializer_class = TagSerializer
+
+
+# 6. Document ViewSet
+class DocumentViewSet(viewsets.ModelViewSet):
+    queryset = Document.objects.all()
+    serializer_class = DocumentSerializer
