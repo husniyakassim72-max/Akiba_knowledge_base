@@ -127,4 +127,13 @@ class TagViewSet(viewsets.ModelViewSet):
 class DocumentViewSet(viewsets.ModelViewSet):
     queryset = Document.objects.all()
     serializer_class = DocumentSerializer
+
+    # Task 5: Filtering
     filterset_class = DocumentFilter
+
+    # Task 6: Searching
+    search_fields = ['title', 'body', 'tags__name']
+
+    # Task 6: Ordering
+    ordering_fields = ['title', 'created_at', 'views']
+    ordering = ['-created_at']
